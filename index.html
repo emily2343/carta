@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Carta ❤️</title>
+
+    <style>
+        @import url(https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap);
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: Poppins, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            width: 100%;
+            overscroll-behavior: none;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .background-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: .3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .love-letter {
+            position: relative;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            transition: .6s;
+            filter: drop-shadow(0 8px 16px rgba(255,107,107,.3));
+        }
+
+        .envelope-top {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: calc(100% + 6px);
+            height: 60%;
+            background: linear-gradient(145deg, #ff6b6b, #ff5252);
+            clip-path: polygon(0 0, 50% 70%, 100% 0);
+            transform-origin: top center;
+            transition: .6s;
+            z-index: 10;
+        }
+
+        .envelope.open .envelope-top {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-bottom {
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border: 3px solid #ff6b6b;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .envelope-from {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-family: 'Dancing Script', cursive;
+            color: #ff4757;
+        }
+
+        .letter-content {
+            position: fixed;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 10px;
+            transition: .8s;
+            z-index: 1000;
+        }
+
+        .letter-content.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* =================== HOJA =================== */
+        .letter-paper {
+            width: 400px;
+            min-height: 80vh;
+            max-height: 90vh;
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px 30px 80px;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0,0,0,.2);
+        }
+
+        /* ======== AJUSTE CORRECTO PARA MOTOROLA ======== */
+        @media (max-width:480px) {
+            .letter-paper {
+                width: 100vw !important;
+                max-width: 100vw !important;
+
+                min-height: 100dvh !important;
+                max-height: 100dvh !important;
+
+                margin: 0 !important;
+                border-radius: 0 !important;
+
+                padding: 20px 16px 120px 16px !important;
+
+                border: none !important;
+                box-shadow: none !important;
+
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff4757;
+        }
+
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .main-message {
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .love-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #ff4757;
+        }
+
+        .close-btn {
+            margin-top: 20px;
+            background: #ff6b6b;
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .romantic-quote {
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #ff4757;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="love-letter">
+        <div class="envelope" id="envelope">
+            <div class="envelope-top"></div>
+            <div class="envelope-bottom">
+                <div class="envelope-from">De: EMILY</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="letter-content" id="letterContent">
+        <div class="letter-paper">
+            <div class="letter-header">
+                <h1>MAMÁ ❤️</h1>
+            </div>
+
+            <p class="greeting">Que sería un regalo sin su carta...</p>
+
+            <div class="main-message">
+                <div class="love-message"></div>
+            </div>
+
+            <p class="love-text">
+                Espero que la vida te regale todo lo que deseas y mucho más,
+                porque eres una mujer maravillosa y te mereces todas las cosas bonitas de este mundo.
+            </p>
+
+            <p class="love-text">
+                Espero que este nuevo año te traiga salud, alegría y momentos bonitos. Que nunca te falte la paz en el corazón ni la certeza de cuánto admiro, Tu ejemplo me inspira y acompaña en cada paso que doy.
+Gracias por ser siempre mi apoyo y por tu amor incondicional. 
+            </p>
+
+            <div class="signature">
+                Lindo día 💕
+            </div>
+
+            <div style="text-align:center">
+                <button class="close-btn" id="closeBtn">Cerrar 💌</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="romantic-quote">"El amor de una madre es incondicional" 💫</div>
+
+</div>
+
+<script>
+    const envelope = document.getElementById('envelope');
+    const letterContent = document.getElementById('letterContent');
+    const closeBtn = document.getElementById('closeBtn');
+    const loveMessage = document.querySelector('.love-message');
+
+    let isOpen = false;
+
+    function typewriterEffect() {
+        const text = '¡FELIZ CUMPLEAÑOS!';
+        let i = 0;
+        loveMessage.textContent = '';
+
+        const timer = setInterval(() => {
+            loveMessage.textContent += text[i];
+            i++;
+            if (i >= text.length) clearInterval(timer);
+        }, 140);
+    }
+
+    envelope.addEventListener('click', () => {
+        if (!isOpen) {
+            envelope.classList.add('open');
+            letterContent.classList.add('show');
+            isOpen = true;
+            setTimeout(typewriterEffect, 400);
+        }
+    });
+
+    closeBtn.addEventListener('click', () => {
+        envelope.classList.remove('open');
+        letterContent.classList.remove('show');
+        isOpen = false;
+    });
+</script>
+
+</body>
+</html>
